@@ -1,0 +1,52 @@
+{
+  "$schema": "https://raw.githubusercontent.com/hashgraph-online/awesome-blood/main/schema/blood-resource-v1.0.0.schema.json",
+  "specVersion": "1.0.0",
+  "name": "dancing-rune-weapon",
+  "version": "0.1.0",
+  "kind": "cli-tool",
+  "summary": "The shadow twin: an independent twin implementation and a concord/discord comparison host.",
+  "url": "https://github.com/blood-grimoire/dancing-rune-weapon",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blood-grimoire/dancing-rune-weapon"
+  },
+  "license": "MIT",
+  "platforms": [
+    "linux"
+  ],
+  "maturity": "alpha",
+  "topics": [
+    "blood",
+    "capability-jailed",
+    "agent-tools",
+    "stdio"
+  ],
+  "maintainers": [
+    {
+      "github": "terramike",
+      "name": "Blood Grimoire"
+    }
+  ],
+  "safety": {
+    "notes": [
+      "Blood is an early pre-alpha language. This entry is a laboratory artifact, not a security certification.",
+      "Declared capabilities in Blood source: std.sys.Stdio. The spell holds no keys, signs nothing, and moves no money."
+    ]
+  },
+  "blood": {
+    "minVersion": "0.0.23",
+    "testedVersions": [
+      "0.0.23"
+    ],
+    "notes": "Built and tested against Blood 0.0.23 with an independent Python cross-check."
+  },
+  "usage": {
+    "summary": "Build with the Blood toolchain, then drive the tool over standard input and output per the repo README and SPELL.md.",
+    "commands": [
+      {
+        "label": "Build",
+        "command": "blood build"
+      }
+    ]
+  }
+}
