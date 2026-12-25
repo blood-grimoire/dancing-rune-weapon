@@ -2,12 +2,21 @@
 
 # Dancing Rune Weapon
 
-**Status:** PROPOSED — named and mapped
-**Capabilities:** to be declared when designed
+**Status:** ✅ CAST — built and verified 2026-12-25
+**Capabilities:** the twin is `std.sys.Stdio` only; the host runs the weapons, neither weapon runs the host.
 
-Shadow twin: a second process that mimics the first one's actions for verification and replay — the sim-vs-verifier pattern, worn as a spell.
+A second blade that mimics the first. This repo holds the **shadow twin**: an independent implementation of Blood Strike's stream specification, written separately on purpose — it even walks a different path (folding each value's *mix* into its checksum, where the original folds the raw value). The host (`drw.py`) sets both weapons on the same stream and compares the dance:
 
-This repo is a chapter laid in the book — the spell is named, mapped, and waiting here for its casting. The full book lives in [blood-grimoire/grimoire](https://github.com/blood-grimoire/grimoire/blob/main/GRIMOIRE.md).
+- `drw.py concord <ints-file>` — Blood Strike vs the twin: the shared spec fields (count, sum, min, max, mean) must agree, and two twin runs must be identical
+- `drw.py run <file> -- <cmd A> -- <cmd B>` — the generic dance: any two commands, same input, stdout and exit codes compared
+
+**Concord** is exit 0. **Discord** is exit 1 with the first divergent line named, both versions shown. This is the sim-vs-verifier pattern worn as a spell: when two independent implementations agree, the agreement is evidence; when they part, the twin has caught something — in either blade.
+
+## Receipts (2026-12-25)
+
+- `blood check` ok · `blood lint` 0 findings · `blood test` **2/2**
+- Concord: **1,000,000 random integers** — Strike and twin agree on every shared field; the twin is deterministic across runs
+- Discord: a deliberately faulty twin (sum off by one) was **caught at line 1**, both lines printed side by side
 
 ## The law
 

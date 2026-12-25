@@ -1,0 +1,5 @@
+Package {
+    name: "dancing-rune-weapon"
+    version: "0.1.0"
+    entry: "dancing_rune_weapon.main"
+}
