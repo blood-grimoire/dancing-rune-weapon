@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" alt="Dancing Rune Weapon" width="280"></p>
+
 # Dancing Rune Weapon
 
 **Status:** PROPOSED — named and mapped
